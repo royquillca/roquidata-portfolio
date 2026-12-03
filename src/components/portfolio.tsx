@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { type Locale, localizedPath } from "@/lib/locale";
-import { commerceFlow, englishExperience, experience, projectExamples, showFreelance, site } from "@/profile";
+import { commerceFlow, englishExperience, experience, experienceContext, projectExamples, showFreelance, site } from "@/profile";
 import { NewTabLink } from "./links";
 import { Icon } from "./icons";
 
@@ -15,17 +15,32 @@ export function ExperienceList({ locale, expanded = false }: { locale: Locale; e
     : experience;
   return (
     <ol className="experience-list">
-      {entries.map(({ company, role, period, summary, details }) => (
-        <li className="experience-row" key={company}>
-          <div className="experience-company"><h3>{company}</h3><p className="muted experience-period">{period}</p></div>
-          <div>
-            <p className="font-semibold">{role}</p>
-            {expanded ? (
-              <ul className="detail-list">{details.map(detail => <li key={detail}>{detail}</li>)}</ul>
-            ) : <p className="muted mt-1">{summary}</p>}
-          </div>
-        </li>
-      ))}
+      {entries.map(({ company, role, period, summary, details }, index) => {
+        const { metrics, facts } = experienceContext[index];
+        return (
+          <li key={company}>
+            <article className={`experience-card${expanded ? " experience-card-expanded" : ""}`}>
+              <header className="experience-card-header">
+                <div><h3>{company}</h3><p className="experience-role">{role}</p></div>
+                <p className="experience-period">{period}</p>
+              </header>
+              <p className="experience-summary">{summary}</p>
+              {expanded && <dl className="experience-results" aria-label={locale === "es" ? "Resultados" : "Results"}>
+                {metrics.map(metric => <div key={metric.value}><dt>{metric[locale]}</dt><dd>{metric.value}</dd></div>)}
+              </dl>}
+              <div className="experience-card-body">
+                {expanded && <div className="experience-contributions">
+                  <h4>{locale === "es" ? "Contribuciones" : "Contributions"}</h4>
+                  <ul className="detail-list">{details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+                </div>}
+                <dl className="experience-stack">
+                  {facts.map(fact => <div key={fact.en}><dt>{fact[locale]}</dt><dd>{typeof fact.value === "string" ? fact.value : fact.value[locale]}</dd></div>)}
+                </dl>
+              </div>
+            </article>
+          </li>
+        );
+      })}
     </ol>
   );
 }

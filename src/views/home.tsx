@@ -3,13 +3,14 @@ import { ContactCallout, ExperienceList, ProjectCard } from "@/components/portfo
 import { CvLink } from "@/components/links";
 import { type Locale, localizedPath } from "@/lib/locale";
 import { commerceFlow } from "@/profile";
+import { HeroPipeline } from "@/components/hero-pipeline";
 
 export function Home({ locale }: { locale: Locale }) {
   const en = locale === "en";
   const metrics = [
-    ["200", en ? "Jobs migrated to AWS" : "Jobs migrados a AWS"],
-    ["30 M", en ? "Users in datasets I processed with PySpark" : "Usuarios cuyos datos procesé con PySpark"],
-    ["10", en ? "ETL pipelines at BBVA Peru" : "Pipelines ETL en BBVA Perú"],
+    ["200", en ? "Jobs migrated to AWS" : "Jobs migrados a AWS", "AWS"],
+    ["30 M", en ? "Users in datasets I processed with PySpark" : "Usuarios cuyos datos procesé con PySpark", "PySpark"],
+    ["10", en ? "ETL pipelines at BBVA Peru" : "Pipelines ETL en BBVA Perú", "ETL"],
   ];
   return (
     <>
@@ -23,10 +24,16 @@ export function Home({ locale }: { locale: Locale }) {
             <CvLink className="button button-on-dark" locale={locale}>{en ? "View résumé" : "Ver CV"}</CvLink>
           </div>
         </div>
+        <HeroPipeline locale={locale} />
       </section>
 
       <dl className="metrics" aria-label={en ? "Professional outcomes" : "Resultados profesionales"}>
-        {metrics.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}<span>+</span></dd></div>)}
+        {metrics.map(([value, label, technology]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd><span className="metric-value">{value}<span>+</span></span><span className="metric-tag">{technology}</span></dd>
+          </div>
+        ))}
       </dl>
 
       <section className="section" aria-labelledby="project-title">

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "./icons";
 import { colorSchemeQuery, themeKey } from "@/lib/theme";
 import { type Locale, type PagePath, languagePath, localizedPath } from "@/lib/locale";
@@ -24,12 +25,53 @@ export function ThemeToggle({ locale }: { locale: Locale }) {
 
 export function LanguageSwitch({ locale }: { locale: Locale }) {
   const pathname = usePathname();
-  const target = locale === "es" ? "en" : "es";
+  const [open, setOpen] = useState(false);
+  const container = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const optionsId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (!container.current?.contains(event.target as Node)) setOpen(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
   return (
-    <a className="icon-button language-toggle" href={languagePath(pathname, target)} hrefLang={target}
-      aria-label={locale === "es" ? "Cambiar a inglés" : "Switch to Spanish"}>
-      <Icon name="globe" /><span aria-hidden="true">{target.toUpperCase()}</span>
-    </a>
+    <div className="language-switch" ref={container} onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+    }}>
+      <button className="icon-button language-toggle" type="button" ref={trigger}
+        aria-label={locale === "es" ? "Elegir idioma, actual: Español" : "Choose language, current: English"}
+        aria-expanded={open} aria-controls={optionsId} onClick={() => setOpen(!open)}>
+        <Icon name="globe" /><span aria-hidden="true">{locale.toUpperCase()}</span>
+        <Icon name="chevron" className="language-chevron" />
+      </button>
+      <ul className="language-options" id={optionsId} hidden={!open}
+        aria-label={locale === "es" ? "Idioma" : "Language"}>
+        {(["es", "en"] as const).map(option => (
+          <li key={option}>
+            <a href={languagePath(pathname, option)} hrefLang={option} lang={option}
+              aria-current={locale === option ? "true" : undefined} onClick={() => setOpen(false)}>
+              <span>{option === "es" ? "Español" : "English"}</span>
+              {locale === option && <span aria-hidden="true">✓</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

@@ -1,24 +1,22 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
-import { PageIntro, ProjectCard, ProjectExamples } from "@/components/portfolio";
-import { contactEmailLink, type ContactTopic } from "@/lib/contact-email";
+import { PageIntro } from "@/components/portfolio";
+import { ProjectShowcase } from "@/components/project-showcase";
+import { contactEmailLink } from "@/lib/contact-email";
+import { ContactForm } from "@/components/contact-form";
 import { localizedPath, type Locale } from "@/lib/locale";
 import { showFreelance, site } from "@/profile";
 
 export function ProjectsPage({ locale }: { locale: Locale }) {
   const en = locale === "en";
   return (
-    <>
-      <PageIntro title={en ? "Projects" : "Proyectos"}>{en ? "Data engineering projects and architecture examples on AWS." : "Proyectos y ejemplos de arquitectura de datos en AWS."}</PageIntro>
+    <div className="projects-page">
+      <PageIntro title={en ? "Projects" : "Proyectos"}>{en ? "Data pipelines and tools for AWS." : "Pipelines de datos y herramientas para AWS."}</PageIntro>
       <section className="section section-after-intro" aria-labelledby="projects-live">
-        <h2 id="projects-live" className="mb-5">{en ? "Published project" : "Proyecto publicado"}</h2>
-        <ProjectCard locale={locale} />
+        <h2 id="projects-live" className="sr-only">{en ? "Featured projects" : "Proyectos destacados"}</h2>
+        <ProjectShowcase locale={locale} />
       </section>
-      <section className="section" aria-labelledby="projects-examples">
-        <h2 id="projects-examples" className="mb-5">{en ? "Design examples" : "Ejemplos de diseño"}</h2>
-        <ProjectExamples locale={locale} />
-      </section>
-    </>
+    </div>
   );
 }
 
@@ -37,38 +35,16 @@ export function ArticlesPage({ locale }: { locale: Locale }) {
   );
 }
 
-const opportunities = {
-  employment: {
-    es: { title: "Posición en planilla", description: "Cuéntame sobre el rol de ingeniería de datos, tu equipo y la modalidad de trabajo.", action: "Escribir sobre una vacante" },
-    en: { title: "Full-time role", description: "Tell me about the data engineering role, your team, and the work arrangement.", action: "Email me about a role" },
-  },
-  freelance: {
-    es: { title: "Proyecto freelance", description: "Cuéntame qué pipeline quieres automatizar, migrar a AWS o mejorar.", action: "Escribir sobre un proyecto" },
-    en: { title: "Freelance project", description: "Tell me about the pipeline you want to automate, migrate to AWS, or improve.", action: "Email me about a project" },
-  },
-};
-
 export function ContactPage({ locale }: { locale: Locale }) {
   const en = locale === "en";
-  const topics: ContactTopic[] = showFreelance ? ["employment", "freelance"] : ["employment"];
   return (
-    <>
+    <div className="contact-page">
       <PageIntro title={en ? "Contact" : "Contacto"}>{en ? "Let’s talk about your data engineering needs." : "Conversemos sobre tus necesidades de ingeniería de datos."}</PageIntro>
-      <section className="section" aria-label={en ? "Contact options" : "Opciones de contacto"}>
-        <div className="contact-grid">
-          {topics.map(topic => {
-            const { title, description, action } = opportunities[topic][locale];
-            return (
-              <article className="panel" key={topic}>
-                <h2>{title}</h2><p className="muted mt-3 mb-6">{description}</p>
-                <a className="button button-primary self-start" href={contactEmailLink(site.email, locale, topic)}>{action}</a>
-              </article>
-            );
-          })}
-        </div>
+      <section className="section section-after-intro" aria-label={en ? "Contact form" : "Formulario de contacto"}>
+        <ContactForm locale={locale} allowFreelance={showFreelance} />
         <p className="mt-6">{en ? "Direct email" : "Correo directo"} <a className="text-link ml-2" href={contactEmailLink(site.email, locale)}>{site.email}</a></p>
       </section>
-    </>
+    </div>
   );
 }
 

@@ -7,6 +7,8 @@ const paths = {
   external: <><path d="M13 4h7v7m0-7-9 9" /><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5" /></>,
   download: <><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></>,
   chevron: <path d="m7 10 5 5 5-5" />,
+  maximize: <path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5" />,
+  minimize: <path d="M3 8h5V3m8 0v5h5M8 21v-5H3m18 0h-5v5" />,
 } satisfies Record<string, ReactNode>;
 
 export function Icon({ name, className }: { name: keyof typeof paths; className?: string }) {

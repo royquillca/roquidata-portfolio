@@ -2,7 +2,7 @@ export const site = {
   name: "Roy Quillca",
   domain: "roquidata.com",
   url: "https://roquidata.com",
-  email: "roquidata@gmail.com",
+  email: "contact@roquidata.com",
   cv: "/cv/roy-quillca-de.pdf",
   project: "https://github.com/royquillca/commerceflow",
 };
@@ -50,6 +50,51 @@ export const experience = [
       "Reduje el tiempo de ejecución de una transformación de Focus Finanzas de 2 h a 1 h 20 min.",
       "Implementé componentes DataX para transferencias de datos y ajusté más de 20 jobs de ingesta y transformación en Control-M para Cobranzas.",
       "Colaboré con Reliability en la certificación del traspaso de tres ingestas ETL a soporte de producción.",
+    ],
+  },
+];
+
+export const experienceContext = [
+  {
+    metrics: [
+      { value: "200+", es: "jobs migrados a AWS", en: "jobs migrated to AWS" },
+      { value: "30 M+", es: "usuarios procesados", en: "users in processed datasets" },
+      { value: "10+", es: "pipelines ETL", en: "ETL pipelines" },
+    ],
+    facts: [
+      { es: "Cloud y plataforma", en: "Cloud & platform", value: "AWS · Datio" },
+      { es: "Framework principal", en: "Main framework", value: "PySpark" },
+      { es: "Herramientas", en: "Tools", value: "Amazon Athena" },
+    ],
+  },
+  {
+    metrics: [{ value: "5", es: "tablas IFRS 9 con fallos de ingesta corregidos", en: "IFRS 9 tables with ingestion failures fixed" }],
+    facts: [
+      { es: "Área de trabajo", en: "Focus", value: "Data Modeling · IFRS 9" },
+      { es: "Especialidad", en: "Specialty", value: { es: "Esquemas, metadatos e ingesta", en: "Schemas, metadata & ingestion" } },
+    ],
+  },
+  {
+    metrics: [
+      { value: "25 %", es: "mejora en velocidad de ejecución", en: "improvement in execution speed" },
+      { value: "5+", es: "procesos ETL migrados", en: "ETL processes migrated" },
+    ],
+    facts: [
+      { es: "Cloud", en: "Cloud", value: "AWS" },
+      { es: "Framework principal", en: "Main framework", value: "PySpark" },
+      { es: "Lenguaje y APIs", en: "Language & APIs", value: "Python · DynamicFrame · DataFrame" },
+    ],
+  },
+  {
+    metrics: [
+      { value: "2 h → 1 h 20", es: "tiempo de una transformación", en: "transformation runtime" },
+      { value: "20+", es: "jobs ajustados", en: "jobs tuned" },
+      { value: "3", es: "ingestas ETL certificadas para soporte", en: "ETL ingestions certified for support" },
+    ],
+    facts: [
+      { es: "Plataforma", en: "Platform", value: "BBVA Datio" },
+      { es: "Framework principal", en: "Main framework", value: "PySpark" },
+      { es: "Herramientas", en: "Tools", value: "Control-M · DataX" },
     ],
   },
 ];

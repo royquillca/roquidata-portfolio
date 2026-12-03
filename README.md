@@ -62,7 +62,7 @@ El proyecto incluye el lockfile y evita depender de variables de entorno para ar
 Los enlaces al CV y a GitHub abren una pestaña nueva. El PDF se sirve desde `/cv/roy-quillca-de.pdf`. El tema sigue la preferencia del sistema hasta que el visitante elige uno, y esa elección se guarda en el navegador.
 
 - **CV.** Sustituye `public/cv/roy-quillca-de.pdf` manteniendo el nombre. Ajusta el número de páginas en `src/views/info-pages.tsx` si cambia. El PDF original incluye un número de teléfono y un correo. Cualquier visitante podrá descargarlo cuando publiques.
-- **Perfil y correo.** Edita `src/profile.ts`. El sitio usa el correo que aparece en el CV.
+- **Perfil y correo.** Edita `src/profile.ts`. El contacto del sitio es `contact@roquidata.com`.
 - **Artículo.** Cuando lo tengas, agrega las rutas en `src/app/(es)/articulos` y `src/app/en/articles`. Registra las rutas equivalentes en `src/lib/locale.ts` para actualizar también los enlaces alternativos y el sitemap.
 - **Diseño.** Los estilos globales están en `src/app/globals.css`.
 
@@ -71,8 +71,15 @@ Los enlaces al CV y a GitHub abren una pestaña nueva. El PDF se sirve desde `/c
 La demo local ilustra las capas Bronze, Silver y Gold con dos órdenes de ejemplo. El botón **Abrir en GitHub** lleva al repositorio configurado en `src/profile.ts`.
 
 
-## Integración futura de correo
+## Formulario de contacto con Resend
 
-Los enlaces actuales usan `mailto:` y abren el cliente de correo del visitante. `src/lib/contact-email.ts` centraliza los asuntos por tema e idioma y define el contrato `ContactEmailTransport`.
+La página de contacto usa un formulario bilingüe con planilla seleccionada por defecto y una alternativa freelance. `POST /api/contact` envía un correo de texto mediante la API de Resend, siempre a `contact@roquidata.com`. El correo del visitante se usa en `reply_to` para responder directamente. No se envían confirmaciones automáticas al visitante.
 
-Para enviar correo desde el sitio, implementa ese contrato en un módulo de servidor y conéctalo a una Server Action o Route Handler. Define el destinatario en el servidor, valida los campos de entrada, guarda las credenciales como variables de entorno e integra un límite de solicitudes antes de habilitar un formulario público.
+1. Verifica tu dominio de envío en [Resend](https://resend.com/docs/dashboard/domains/introduction). La recepción en `contact@roquidata.com` debe estar configurada en tu proveedor de correo.
+2. Copia `.env.example` a `.env.local` y configura `RESEND_API_KEY` y `RESEND_FROM_EMAIL`. El remitente debe pertenecer al dominio verificado, por ejemplo `Roquidata <contact@roquidata.com>`. Reinicia el servidor local después de cambiar variables.
+3. Configura las mismas variables en Vercel y vuelve a desplegar. Son variables exclusivas del servidor; no uses el prefijo `NEXT_PUBLIC_`.
+4. Realiza un envío de prueba desde cada opción y comprueba la recepción y la respuesta al remitente. Sin credenciales, el formulario muestra un error y mantiene los datos para reintentar o usar el correo directo.
+
+`PORTFOLIO_ENABLE_FREELANCE=false` oculta la opción freelance y hace que el servidor rechace ese tipo de solicitud. El endpoint valida los campos, limita el cuerpo a 12 KB, rechaza otros orígenes e incluye un honeypot y un límite de cinco intentos cada diez minutos por IP (o correo cuando no hay IP del proxy). El límite es en memoria por instancia; para un límite compartido entre instancias configura una regla en el hosting. No se registran mensajes ni claves en logs. Los errores del proveedor no se devuelven al navegador.
+
+Pruebas sin correos reales: `node --experimental-strip-types --test tests/contact.test.mjs`. Referencia de la integración: [API de envío de Resend](https://resend.com/docs/api-reference/emails/send-email).
