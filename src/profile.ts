@@ -2,8 +2,7 @@ export const site = {
   name: "Roy Quillca",
   domain: "roquidata.com",
   url: "https://roquidata.com",
-  email: "contact@roquidata.com",
-  cv: "/cv/roy-quillca-de.pdf",
+  cv: { es: "/cv/roy-quillca-de.pdf", en: "/en/resume/roy-quillca-de.pdf" },
   project: "https://github.com/royquillca/commerceflow",
 };
 

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { type Locale, localizedPath } from "@/lib/locale";
+import type { Locale } from "@/lib/locale";
+import { site } from "@/profile";
 import { Icon } from "./icons";
 
 export function NewTabLink({ href, locale, children, className }: {
@@ -14,5 +15,5 @@ export function NewTabLink({ href, locale, children, className }: {
 }
 
 export function CvLink({ locale, children, className }: { locale: Locale; children: ReactNode; className?: string }) {
-  return <NewTabLink href={localizedPath(locale, "/cv")} locale={locale} className={className}>{children}</NewTabLink>;
+  return <NewTabLink href={site.cv[locale]} locale={locale} className={className}>{children}</NewTabLink>;
 }

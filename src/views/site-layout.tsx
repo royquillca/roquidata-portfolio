@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { HeaderNav, LanguageSwitch, ThemeToggle } from "@/components/header-controls";
 import { CvLink } from "@/components/links";
-import { contactEmailLink } from "@/lib/contact-email";
 import { type Locale, type PagePath, localizedPath, pages } from "@/lib/locale";
 import { applySavedTheme } from "@/lib/theme";
 import { site } from "@/profile";
@@ -35,7 +34,7 @@ export function SiteLayout({ children, locale }: { children: ReactNode; locale: 
         <footer className="site-footer">
           <div className="shell flex flex-wrap items-center justify-between gap-4">
             <span>{site.name}</span>
-            <div className="footer-links"><span>{en ? "Lima, Peru" : "Lima, Perú"}</span><a href={contactEmailLink(site.email, locale)}>{en ? "Email" : "Correo"}</a></div>
+            <div className="footer-links"><span>{en ? "Lima, Peru" : "Lima, Perú"}</span><Link href={localizedPath(locale, "/contacto")}>{en ? "Contact" : "Contacto"}</Link></div>
           </div>
         </footer>
       </body>

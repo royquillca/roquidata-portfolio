@@ -21,7 +21,7 @@ export function Home({ locale }: { locale: Locale }) {
           <p>{en ? "I build data pipelines for banking and retail. I work with Python, PySpark, and SQL, and migrate workloads to AWS." : "Construyo pipelines de datos para banca y retail. Trabajo con Python, PySpark y SQL, y migro cargas de trabajo a AWS."}</p>
           <div className="actions">
             <Link className="button button-accent" href={localizedPath(locale, commerceFlow.path)}>{en ? "Explore CommerceFlow" : "Explorar CommerceFlow"}</Link>
-            <CvLink className="button button-on-dark" locale={locale}>{en ? "View résumé" : "Ver CV"}</CvLink>
+            <CvLink className="button button-on-dark" locale={locale}>{en ? "View resume" : "Ver CV"}</CvLink>
           </div>
         </div>
         <HeroPipeline locale={locale} />

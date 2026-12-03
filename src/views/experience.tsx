@@ -17,7 +17,7 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
         <dl className="info-grid">
           {(en ? englishSkills : skills).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
-        <CvLink className="button mt-8" locale={locale}>{en ? "View résumé" : "Ver currículum"}</CvLink>
+        <CvLink className="button mt-8" locale={locale}>{en ? "View resume" : "Ver currículum"}</CvLink>
       </section>
     </>
   );

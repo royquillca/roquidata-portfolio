@@ -4,15 +4,15 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: { globalNotFound: true },
   async headers() {
-    return [
+    return ["/cv/roy-quillca-de.pdf", "/en/resume/roy-quillca-de.pdf"].map(source => (
       {
-        source: "/cv/roy-quillca-de.pdf",
+        source,
         headers: [
-          { key: "Content-Disposition", value: 'attachment; filename="CV-roy-quillca-de.pdf"' },
+          { key: "Content-Disposition", value: 'inline; filename="CV-roy-quillca-de.pdf"' },
           { key: "X-Robots-Tag", value: "noindex" },
         ],
-      },
-    ];
+      }
+    ));
   },
 };
 

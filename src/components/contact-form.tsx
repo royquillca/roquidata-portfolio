@@ -1,12 +1,24 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { Locale } from "@/lib/locale";
+type Ticket = { token: string; readyAt: number; expiresAt: number };
+
+async function prepareSubmission(): Promise<Ticket | null> {
+  try {
+    const response = await fetch("/api/contact", { headers: { "X-Contact-Form": "1" }, cache: "no-store", signal: AbortSignal.timeout(10_000) });
+    if (!response.ok) return null;
+    const ticket = await response.json();
+    return typeof ticket.token === "string" && Number.isFinite(ticket.readyAt) && Number.isFinite(ticket.expiresAt) ? ticket : null;
+  } catch { return null; }
+}
 
 export function ContactForm({ locale, allowFreelance }: { locale: Locale; allowFreelance: boolean }) {
   const [topic, setTopic] = useState("employment");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [rateLimited, setRateLimited] = useState(false);
+  const ticketRequest = useRef<Promise<Ticket | null> | null>(null);
+  useEffect(() => { ticketRequest.current ??= prepareSubmission(); }, []);
   const prefix = useId();
   const en = locale === "en";
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -16,9 +28,13 @@ export function ContactForm({ locale, allowFreelance }: { locale: Locale; allowF
     setStatus("sending");
     setRateLimited(false);
     try {
+      let ticket = await (ticketRequest.current ??= prepareSubmission());
+      if (!ticket || ticket.expiresAt < Date.now() + 5000) ticket = await (ticketRequest.current = prepareSubmission());
+      if (!ticket) throw new Error("Form unavailable");
+      await new Promise(resolve => setTimeout(resolve, Math.min(3000, Math.max(0, ticket.readyAt - Date.now()))));
       const response = await fetch("/api/contact", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, topic, locale }),
+        body: JSON.stringify({ ...values, topic, locale, challengeToken: ticket.token }),
       });
       if (!response.ok) {
         setRateLimited(response.status === 429);
@@ -29,6 +45,7 @@ export function ContactForm({ locale, allowFreelance }: { locale: Locale; allowF
       form.reset();
       setTopic("employment");
     } catch { setStatus("error"); }
+    finally { ticketRequest.current = prepareSubmission(); }
   }
   return <form className="contact-form panel" onSubmit={submit}>
     <fieldset disabled={status === "sending"}>
@@ -71,7 +88,7 @@ export function ContactForm({ locale, allowFreelance }: { locale: Locale; allowF
       {status === "sent" && <p role="status">{en ? "Message sent. Thanks for getting in touch!" : "Mensaje enviado. ¡Gracias por contactarme!"}</p>}
       {status === "error" && <p role="alert">{rateLimited
         ? (en ? "Too many attempts. Please try again in a few minutes." : "Demasiados intentos. Vuelve a probar en unos minutos.")
-        : (en ? "Could not send your message. Try again or email contact@roquidata.com directly." : "No se pudo enviar. Inténtalo otra vez o escribe directamente a contact@roquidata.com.")}</p>}
+        : (en ? "Could not send your message. Your details are saved in this form; please try again." : "No se pudo enviar el mensaje. Tus datos siguen en el formulario; vuelve a intentarlo.")}</p>}
     </div>
   </form>;
 }

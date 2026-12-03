@@ -9,7 +9,6 @@ export const pages = {
   "/proyectos/commerceflow": { englishPath: "/en/projects/commerceflow", es: "CommerceFlow", en: "CommerceFlow" },
   "/articulos": { englishPath: "/en/articles", es: "Artículos", en: "Articles" },
   "/contacto": { englishPath: "/en/contact", es: "Contacto", en: "Contact" },
-  "/cv": { englishPath: "/en/resume", es: "Currículum", en: "Résumé" },
 } as const;
 
 export type PagePath = keyof typeof pages;

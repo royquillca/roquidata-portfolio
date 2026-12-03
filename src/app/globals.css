@@ -303,6 +303,7 @@ h3 { font-size: 1.18rem; font-weight: 680; letter-spacing: -.025em; line-height:
 .contact-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .contact-submit { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.25rem; }
 .contact-submit p { color: var(--muted); font-size: .8rem; }
+.contact-submit button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 .contact-form fieldset:disabled { opacity: .7; }
 .contact-feedback:not(:empty) { margin-top: 1rem; padding: .85rem 1rem; border-radius: .55rem; background: var(--soft); color: var(--ink); font-size: .9rem; }
 @media (min-width: 42rem) { .contact-fields, .contact-specific-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
